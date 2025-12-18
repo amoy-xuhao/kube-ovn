@@ -90,7 +90,7 @@ func newFakeControllerWithOptions(t *testing.T, opts *FakeControllerOptions) (*f
 	for _, pod := range opts.Pods {
 		kubeObjects = append(kubeObjects, pod)
 	}
-	kubeClient := fake.NewSimpleClientset(kubeObjects...)
+	kubeClient := fake.NewClientset(kubeObjects...)
 
 	// Create fake NAD client
 	nadClient := nadfake.NewSimpleClientset()
@@ -103,7 +103,7 @@ func newFakeControllerWithOptions(t *testing.T, opts *FakeControllerOptions) (*f
 	}
 
 	// Create fake KubeOVN client
-	kubeovnClient := kubeovnfake.NewSimpleClientset()
+	kubeovnClient := kubeovnfake.NewClientset()
 	for _, subnet := range opts.Subnets {
 		_, err := kubeovnClient.KubeovnV1().Subnets().Create(
 			context.Background(), subnet, metav1.CreateOptions{})
