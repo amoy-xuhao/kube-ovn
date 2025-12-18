@@ -259,22 +259,22 @@ require (
 	gopkg.in/inf.v0 v0.9.1 // indirect
 	gopkg.in/natefinch/lumberjack.v2 v2.2.1 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
-	k8s.io/cli-runtime v0.34.3 // indirect
-	k8s.io/cloud-provider v0.34.3 // indirect
-	k8s.io/cluster-bootstrap v0.34.3 // indirect
+	k8s.io/cli-runtime v0.35.0 // indirect
+	k8s.io/cloud-provider v0.35.0 // indirect
+	k8s.io/cluster-bootstrap v0.35.0 // indirect
 	k8s.io/code-generator v0.35.0 // indirect
-	k8s.io/component-helpers v0.34.3 // indirect
-	k8s.io/controller-manager v0.34.3 // indirect
-	k8s.io/cri-api v0.34.3 // indirect
-	k8s.io/cri-client v0.34.3 // indirect
-	k8s.io/csi-translation-lib v0.34.3 // indirect
-	k8s.io/dynamic-resource-allocation v0.34.3 // indirect
-	k8s.io/gengo/v2 v2.0.0-20250820003526-c297c0c1eb9d // indirect
-	k8s.io/kms v0.34.3 // indirect
-	k8s.io/kube-openapi v0.34.3 // indirect
-	k8s.io/kube-scheduler v0.34.3 // indirect
-	k8s.io/kubelet v0.34.3 // indirect
-	k8s.io/mount-utils v0.34.3 // indirect
+	k8s.io/component-helpers v0.35.0 // indirect
+	k8s.io/controller-manager v0.35.0 // indirect
+	k8s.io/cri-api v0.35.0 // indirect
+	k8s.io/cri-client v0.35.0 // indirect
+	k8s.io/csi-translation-lib v0.35.0 // indirect
+	k8s.io/dynamic-resource-allocation v0.35.0 // indirect
+	k8s.io/gengo/v2 v2.0.0-20250922181213-ec3ebc5fd46b // indirect
+	k8s.io/kms v0.35.0 // indirect
+	k8s.io/kube-openapi v0.35.0 // indirect
+	k8s.io/kube-scheduler v0.35.0 // indirect
+	k8s.io/kubelet v0.35.0 // indirect
+	k8s.io/mount-utils v0.35.0 // indirect
 	kernel.org/pub/linux/libs/security/libcap/psx v1.2.77 // indirect
 	kubevirt.io/containerized-data-importer-api v1.63.1 // indirect
 	kubevirt.io/controller-lifecycle-operator-sdk/api v0.2.4 // indirect
@@ -312,12 +312,12 @@ replace (
 	k8s.io/endpointslice => k8s.io/endpointslice v0.35.0
 	k8s.io/kube-aggregator => k8s.io/kube-aggregator v0.35.0
 	k8s.io/kube-controller-manager => k8s.io/kube-controller-manager v0.35.0
-	k8s.io/kube-openapi => k8s.io/kube-openapi v0.0.0-20250710124328-f3f2b991d03b
+	k8s.io/kube-openapi => k8s.io/kube-openapi v0.0.0-20250910181357-589584f1c912
 	k8s.io/kube-proxy => k8s.io/kube-proxy v0.35.0
 	k8s.io/kube-scheduler => k8s.io/kube-scheduler v0.35.0
 	k8s.io/kubectl => k8s.io/kubectl v0.35.0
 	k8s.io/kubelet => k8s.io/kubelet v0.35.0
-	k8s.io/legacy-cloud-providers => k8s.io/legacy-cloud-providers v0.34.3
+	k8s.io/legacy-cloud-providers => k8s.io/legacy-cloud-providers v0.35.0
 	k8s.io/metrics => k8s.io/metrics v0.35.0
 	k8s.io/mount-utils => k8s.io/mount-utils v0.35.0
 	k8s.io/pod-security-admission => k8s.io/pod-security-admission v0.35.0
