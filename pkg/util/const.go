@@ -341,4 +341,9 @@ const (
 	MasqueradeCheckIP             = "0.0.0.0"
 )
 
+// ksc annotations and labels for develop
+const (
+	VpcCIDRAnnotation = "vpc.ksc.hci.io/cidr"
+)
+
 var KubeVirtCRD = []string{"virtualmachineinstancemigrations.kubevirt.io", "virtualmachines.kubevirt.io"}

@@ -4,9 +4,12 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"net"
 	"net/http"
 	"slices"
+	"strings"
 
+	"k8s.io/apimachinery/pkg/types"
 	ctrlwebhook "sigs.k8s.io/controller-runtime/pkg/webhook"
 	"sigs.k8s.io/controller-runtime/pkg/webhook/admission"
 
@@ -52,6 +55,10 @@ func (v *ValidatingHook) SubnetCreateHook(ctx context.Context, req admission.Req
 		}
 	}
 
+	if err := v.subnetVpcCidrCheck(ctx, &o); err != nil {
+		return ctrlwebhook.Denied(err.Error())
+	}
+
 	return ctrlwebhook.Allowed("by pass")
 }
 
@@ -81,6 +88,10 @@ func (v *ValidatingHook) SubnetUpdateHook(ctx context.Context, req admission.Req
 		return admission.Errored(http.StatusConflict, err)
 	}
 
+	if err := v.subnetVpcCidrCheck(ctx, &o); err != nil {
+		return ctrlwebhook.Denied(err.Error())
+	}
+
 	return ctrlwebhook.Allowed("by pass")
 }
 
@@ -93,4 +104,49 @@ func (v *ValidatingHook) SubnetDeleteHook(_ context.Context, req admission.Reque
 		return ctrlwebhook.Denied("can't delete subnet when any IPs in Using")
 	}
 	return ctrlwebhook.Allowed("by pass")
+}
+
+func (v *ValidatingHook) subnetVpcCidrCheck(ctx context.Context, subnet *ovnv1.Subnet) error {
+	if subnet == nil {
+		return nil
+	}
+	if subnet.Spec.Vpc == "" ||
+		subnet.Spec.Vpc == util.DefaultVpc {
+		return nil
+	}
+
+	vpc := ovnv1.Vpc{}
+	key := types.NamespacedName{Name: subnet.Spec.Vpc}
+	if err := v.cache.Get(ctx, key, &vpc); err != nil {
+		return err
+	}
+
+	if vpc.Annotations[util.VpcCIDRAnnotation] == "" {
+		return nil
+	}
+
+	vpcCidr := vpc.Annotations[util.VpcCIDRAnnotation]
+	_, vpcCidrNet, err := net.ParseCIDR(vpcCidr)
+	if err != nil {
+		return err
+	}
+	vpcMaskBits, _ := vpcCidrNet.Mask.Size()
+	for subCidr := range strings.SplitSeq(subnet.Spec.CIDRBlock, ",") {
+		if util.CheckProtocol(vpcCidr) != util.CheckProtocol(subCidr) {
+			return errors.New("subnet cidr protocol is not equal vpc cidr")
+		}
+		subCidrIP, subCidrNet, err := net.ParseCIDR(subCidr)
+		if err != nil {
+			return err
+		}
+		if !vpcCidrNet.Contains(subCidrIP) {
+			return errors.New("the subnet cidr is not within the VPC cidr")
+		}
+		subMaskBits, _ := subCidrNet.Mask.Size()
+		if subMaskBits < vpcMaskBits {
+			return errors.New("the subnet cidr is not within the VPC cidr")
+		}
+	}
+
+	return nil
 }

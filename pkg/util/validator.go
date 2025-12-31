@@ -439,5 +439,24 @@ func ValidateVpc(vpc *kubeovnv1.Vpc) error {
 		}
 	}
 
+	if vpcCidr := vpc.Annotations[VpcCIDRAnnotation]; vpcCidr != "" {
+		if err := InvalidSpecialCIDR(vpcCidr); err != nil {
+			klog.Errorf("invalid vpc %s cidr %s, %s", vpc.Name, vpcCidr, err)
+			return err
+		}
+		_, network, err := net.ParseCIDR(vpcCidr)
+		if err != nil {
+			err = fmt.Errorf("vpc %s cidr %s is invalid, due to %w", vpc.Name, vpcCidr, err)
+			klog.Error(err)
+			return err
+		}
+		// check network mask is 32 in ipv4 or 128 in ipv6
+		if err = InvalidNetworkMask(network); err != nil {
+			err = fmt.Errorf("vpc %s cidr %s mask is invalid, due to %w", vpc.Name, vpcCidr, err)
+			klog.Error(err)
+			return err
+		}
+	}
+
 	return nil
 }
